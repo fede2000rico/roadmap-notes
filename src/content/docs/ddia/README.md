@@ -4,7 +4,7 @@ title: DDIA Chapter Summaries
 description: Structured notes and trade-off matrices from Designing Data-Intensive Applications.
 ---
 
-Notes from _Designing Data-Intensive Applications_ (Martin Kleppmann), focused on architectural trade-offs relevant to Google L4 and Apple Search/ML Infrastructure interviews.
+Notes from _Designing Data-Intensive Applications_ (Martin Kleppmann), focused on architectural trade-offs relevant to Google L4 interviews.
 
 ## Reading Progress
 

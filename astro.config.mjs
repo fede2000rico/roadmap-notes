@@ -8,9 +8,9 @@ export default defineConfig({
   base: '/roadmap-notes',
   integrations: [
     starlight({
-      title: 'Zurich SWE & ML Infra Roadmap',
+      title: 'Google L4 SWE Roadmap',
       description:
-        '16-week career roadmap & technical knowledge base targeting Google SWE III (L4) and Apple Search/ML Infrastructure in Zurich.',
+        '16-week career roadmap & technical knowledge base targeting Software Engineer III (L4) at Google.',
       social: [
         {
           icon: 'github',

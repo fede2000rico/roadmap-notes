@@ -1,6 +1,6 @@
-# Zurich SWE & ML Infra Roadmap Notes
+# Google L4 SWE Roadmap Notes
 
-Personal 16-week career roadmap and technical knowledge base built with **Bun** and **Astro Starlight**, targeting **Google SWE III (L4)** and **Apple Search / ML Infrastructure** roles in Zurich.
+Personal 16-week career roadmap and technical knowledge base built with **Bun** and **Astro Starlight**, targeting **Software Engineer III (L4)** at Google.
 
 ## Local Development
 
