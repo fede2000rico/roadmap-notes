@@ -1,6 +1,6 @@
 [project]
 name = "roadmap-notes"
-version = "0.0.2"
+version = "0.1.0"
 description = "16-week career roadmap and technical knowledge base targeting Google SWE III (L4)."
 requires-python = ">=3.12"
 dependencies = []
@@ -13,7 +13,7 @@ dev = [
 
 [tool.commitizen]
 name = "cz_conventional_commits"
-version = "0.0.2"
+version = "0.1.0"
 tag_format = "v$version"
 bump_message = "chore(release): $new_version [skip ci]"
 version_files = [

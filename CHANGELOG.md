@@ -11,3 +11,15 @@ All notable changes to this project will be documented in this file. See [commit
 ### Chores
 
 * initialize Astro Starlight roadmap repository ([a399f36](https://github.com/fede2000rico/roadmap-notes/commit/a399f36aa7213f71925f7bad27dfd3934f6a9be5))
+
+## v0.1.0 (2026-12-27)
+
+### Feat
+
+- add industrial data engineer intro, timeless topic roadmap, case studies, and modern UI
+
+### Fix
+
+- push release tag only and sync bump commit to dev to respect main protection
+
+## v0.0.2 (2026-12-27)
