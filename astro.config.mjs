@@ -8,9 +8,10 @@ export default defineConfig({
   base: '/roadmap-notes',
   integrations: [
     starlight({
-      title: 'Google L4 SWE Roadmap',
+      title: 'Data & Systems Upskilling',
       description:
-        '16-week career roadmap & technical knowledge base targeting Software Engineer III (L4) at Google.',
+        'Knowledge base e roadmap di upskilling da Data Engineer industriale verso Software Engineer III (L4) e sistemi distribuiti.',
+      customCss: ['./src/styles/custom.css'],
       social: [
         {
           icon: 'github',
@@ -31,30 +32,44 @@ export default defineConfig({
       ],
       sidebar: [
         {
-          label: 'Start Here',
+          label: 'Panoramica',
           items: [
-            { label: 'Overview', slug: 'index' },
-            { label: 'Weekly Routine', slug: 'routine' },
+            { label: 'Chi sono & Roadmap', slug: 'index' },
+            { label: 'Lista Argomenti & Topic', slug: 'topics' },
           ],
         },
         {
-          label: '16-Week Roadmap',
-          items: [{ autogenerate: { directory: 'roadmap' } }],
+          label: 'Percorso di Studio',
+          items: [
+            {
+              label: 'IBM Data Engineer & Fondamenta',
+              slug: 'roadmap/ibm-and-foundations',
+              badge: { text: 'Priorità', variant: 'tip' },
+            },
+            {
+              label: 'DSA, Concorrenza & DDIA',
+              slug: 'roadmap/dsa-and-systems',
+            },
+            {
+              label: 'Macro-Progetti Portfolio',
+              slug: 'roadmap/macro-projects',
+            },
+          ],
         },
         {
-          label: 'DSA & Algorithms',
+          label: 'DSA & Algoritmi',
           items: [{ autogenerate: { directory: 'dsa' } }],
         },
         {
-          label: 'DDIA Summaries',
+          label: 'DDIA & Sistemi Distribuiti',
           items: [{ autogenerate: { directory: 'ddia' } }],
         },
         {
-          label: 'System Design',
+          label: 'Casi Studio (Deep Dive)',
           items: [{ autogenerate: { directory: 'system-design' } }],
         },
         {
-          label: 'Projects & RFCs',
+          label: 'Macro-Progetti & RFC',
           items: [{ autogenerate: { directory: 'projects' } }],
         },
       ],
