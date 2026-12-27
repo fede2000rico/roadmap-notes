@@ -70,7 +70,8 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TAG: ${{ steps.bump.outputs.tag }}
         run: |
-          gh release create "$TAG" --title "$TAG" --generate-notes
+          NOTES="$(uv run cz changelog "$TAG" --dry-run)"
+          gh release create "$TAG" --title "$TAG" --notes "$NOTES"
 
       - name: Build Astro static site
         run: bun run build
