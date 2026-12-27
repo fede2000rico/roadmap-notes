@@ -1,0 +1,45 @@
+default_install_hook_types:
+  - pre-commit
+  - commit-msg
+  - pre-push
+
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-yaml
+      - id: check-json
+      - id: check-added-large-files
+
+  - repo: https://github.com/commitizen-tools/commitizen
+    rev: v4.4.1
+    hooks:
+      - id: commitizen
+        stages: [commit-msg]
+
+  - repo: local
+    hooks:
+      - id: biome-check
+        name: Biome lint & format check
+        entry: bun x biome check --no-errors-on-unmatched
+        language: system
+        types_or: [javascript, ts, json]
+        stages: [pre-commit]
+
+      - id: block-main-push
+        name: Block direct pushes to main
+        entry: bash -c 'if [ "$(git rev-parse --abbrev-ref HEAD)" = "main" ]; then echo "ERROR - Direct pushes to main are blocked. Open a PR from dev instead."; exit 1; fi'
+        language: system
+        always_run: true
+        pass_filenames: false
+        stages: [pre-push]
+
+      - id: astro-build
+        name: Verify Astro production build
+        entry: bun run build
+        language: system
+        always_run: true
+        pass_filenames: false
+        stages: [pre-push]

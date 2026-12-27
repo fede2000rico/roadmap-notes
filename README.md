@@ -2,22 +2,21 @@
 
 Personal 16-week career roadmap and technical knowledge base built with **Bun** and **Astro Starlight**, targeting **Software Engineer III (L4)** at Google.
 
-## Local Development
+## Setup & Local Development
 
 ```bash
-bun install
-bun dev
+make install   # bun install + uv sync
+make hooks     # install pre-commit, commit-msg, and pre-push hooks
+make dev       # start local Starlight dev server
 ```
 
-Available scripts:
+Common `Makefile` targets:
 
-- `bun dev` — Start local Starlight dev server
-- `bun run check` — Run `astro check` (TypeScript strict mode)
-- `bun run lint` — Run Biome lint and format check
-- `bun run format` — Auto-format files with Biome
-- `bun run build` — Build production static site into `./dist`
-- `bun run preview` — Preview the production build locally
-- `bun run commit` — Interactive Conventional Commit prompt via Commitizen (`cz`)
+- `make dev` — Start local Starlight dev server
+- `make check` — Run `astro check` (TypeScript strict) and Biome lint/format check
+- `make build` — Build production static site into `./dist`
+- `make commit` — Interactive Conventional Commit prompt via Python Commitizen (`cz commit`)
+- `make bump` — Bump version and update `CHANGELOG.md` via `cz bump`
 
 ## Adding Notes
 
@@ -25,43 +24,17 @@ Add Markdown (`.md`) or MDX (`.mdx`) files inside `src/content/docs/`:
 
 - `src/content/docs/roadmap/` — 16-week phase plans
 - `src/content/docs/dsa/` — LeetCode problem notes & pattern invariants
-- `src/content/docs/ddia/` — _Designing Data-Intensive Applications_ chapter summaries
+- `src/content/docs/ddia/` — *Designing Data-Intensive Applications* chapter summaries
 - `src/content/docs/system-design/` — Whiteboard case studies + Excalidraw links
 - `src/content/docs/projects/` — Architecture RFCs for flagship project repos
-
-Sidebar navigation is auto-generated from these directories. Include frontmatter (`title`, `description`) at the top of every new note.
-
-## Conventional Commits (`cz`)
-
-All commits must follow [Conventional Commits](https://www.conventionalcommits.org/) (`feat`, `fix`, `docs`, `chore`, `refactor`, `ci`, `perf`, `style`, `test`), enforced locally by `commitlint` via Husky.
-
-Stage your changes and run:
-
-```bash
-git add <files>
-bun run commit
-```
 
 ## Git Workflow & CI/CD
 
 ```text
-feature/*  ──(PR / merge)──▶  dev  ──(auto-release + deploy)──▶  GitHub Pages
-                                │
-                                └──(PR only, CI required)──▶  main
+devops/* | feature/*  ──(PR → CI)──▶  dev  ──(manual PR → CI)──▶  main  ──(CD: cz bump + GitHub Pages)
 ```
 
-1. **Develop on `feature/*` or `dev`**: Direct pushes to `main` are blocked locally by `.husky/pre-push`.
-2. **Push to `dev`**: Local `pre-push` runs `bun run build` before pushing. On GitHub, the CD pipeline bumps the version, updates `CHANGELOG.md`, creates a Git tag (`[skip ci]`), builds `./dist`, and deploys to **GitHub Pages**.
-3. **Promote to `main`**: Open a Pull Request from `dev` to `main` once milestones are verified.
-
-## Required GitHub Repository Settings
-
-Configure these manually in GitHub **Settings**:
-
-1. **Branch Protection (`main`)** — _Settings → Branches → Add branch protection rule_:
-   - Branch name pattern: `main`
-   - Enable **Require a pull request before merging**
-   - Enable **Require status checks to pass before merging** (select the CI check)
-   - Enable **Do not allow bypassing the above settings** (blocks direct pushes)
-2. **GitHub Pages** — _Settings → Pages_:
-   - Source: **GitHub Actions**
+1. **Develop on parallel branches** (`devops/*`, `feature/*`) and open a **PR into `dev`** (triggers CI: `cz check`, `astro check`, Biome, `astro build`).
+2. **Validate on `dev`**: Merging into `dev` re-triggers CI before promotion.
+3. **Promote to `main`**: Open a manual **PR from `dev` to `main`** (CI must pass).
+4. **Release & Deploy**: Merging into `main` triggers **CD**, which runs `cz bump --yes` (version + tag + `CHANGELOG.md`) and deploys `./dist` to **GitHub Pages**.
