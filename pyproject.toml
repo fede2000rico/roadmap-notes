@@ -1,0 +1,24 @@
+[project]
+name = "roadmap-notes"
+version = "0.0.2"
+description = "16-week career roadmap and technical knowledge base targeting Google SWE III (L4)."
+requires-python = ">=3.12"
+dependencies = []
+
+[dependency-groups]
+dev = [
+  "commitizen>=4.0.0",
+  "pre-commit>=4.0.0",
+]
+
+[tool.commitizen]
+name = "cz_conventional_commits"
+version = "0.0.2"
+tag_format = "v$version"
+bump_message = "chore(release): $new_version [skip ci]"
+version_files = [
+  "package.json:version",
+  "pyproject.toml:version",
+]
+update_changelog_on_bump = true
+changelog_incremental = true
