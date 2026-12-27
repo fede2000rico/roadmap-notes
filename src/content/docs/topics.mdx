@@ -1,0 +1,56 @@
+---
+title: Lista Argomenti & Topic
+description: Mappa completa degli argomenti di studio organizzata per area tematica, senza scadenze rigide.
+---
+
+import { Badge, TabItem, Tabs } from '@astrojs/starlight/components';
+
+Una vista unica e interattiva di tutti i topic su cui fare upskilling, ordinati per priorità logica anziché per calendario.
+
+<Tabs>
+  <TabItem label="1. IBM Data Engineer (Priorità)">
+    <Badge text="In Corso — Priorità #1" variant="tip" />
+
+    - [ ] **Fondamenti Data Engineering**: Ciclo di vita del dato, architetture batch vs streaming, Data Lake vs Data Warehouse vs Lakehouse
+    - [ ] **SQL & Relational Databases**: Query analitiche (window functions, CTE), indici, normalizzazione, PostgreSQL / DB2
+    - [ ] **Python per Data Engineering**: Pandas, API REST, web scraping, gestione file (Parquet, Avro, JSON), testing
+    - [ ] **ETL / ELT & Orchestrazione**: Pipeline modulari, idempotenza, Apache Airflow (DAG, scheduling, retry)
+    - [ ] **Big Data & Streaming**: Apache Spark (RDD, DataFrame, Spark SQL, partitioning), basi di Apache Kafka
+    - [ ] **Data Warehousing & BI**: Star/Snowflake schema, modellazione dimensionale, query optimization
+  </TabItem>
+
+  <TabItem label="2. DSA & Algoritmi Base">
+    <Badge text="Integrazione Continua" variant="note" />
+
+    Obiettivo qualitativo: codice **production-quality** (Python / Go / C++), scritto senza autocomplete, con analisi di complessità e casi limite discussi prima dell'implementazione.
+
+    - [ ] **Array & Hash Maps**: Frequency counter, prefix sum, lookup in `O(1)`
+    - [ ] **Two Pointers & Sliding Window**: Finestre fisse/dinamiche su array e stringhe
+    - [ ] **Binary Search**: Ricerca su spazio monotono e varianti su boundary
+    - [ ] **Stack & Queue**: Monotonic stack, validazione espressioni, BFS queue
+    - [ ] **Trees & Graphs**: Traversali DFS (ricorsiva/iterativa), BFS, cicli, componenti connesse
+    - [ ] **Heaps / Priority Queue**: Top-K elements, merge di stream ordinati, scheduling
+  </TabItem>
+
+  <TabItem label="3. Concorrenza, Performance & DDIA">
+    <Badge text="Fondamenta Systems / L4" variant="caution" />
+
+    - [ ] **Memoria & CPU**: Stack vs Heap, CPU cache locality, data-oriented thinking
+    - [ ] **Concorrenza**: Thread vs Process, GIL in Python, `asyncio` / I/O non bloccante, lock e race condition
+    - [ ] **Profiling Base**: Identificare bottleneck CPU/memoria/I/O prima di ottimizzare
+    - [ ] **DDIA — Replication**: Single-leader, multi-leader, leaderless, replication lag
+    - [ ] **DDIA — Partitioning**: Range vs Hash partitioning, hot keys, rebalancing
+    - [ ] **DDIA — Transactions**: ACID, isolation levels (Read Committed, Snapshot, Serializable)
+    - [ ] **DDIA — Stream Processing**: Event logs, delivery guarantees (at-least-once vs exactly-once), windowing
+  </TabItem>
+
+  <TabItem label="4. Cloud, Vector & MLOps">
+    <Badge text="Macro-Progetti" variant="success" />
+
+    - [ ] **Streaming & Vector Retrieval**: Redpanda / Kafka, embeddings, Qdrant / `pgvector` / HNSW, gRPC / FastAPI
+    - [ ] **Load Testing & Observability**: `k6` (`p50`/`p95`/`p99`), Prometheus, Grafana, OpenTelemetry
+    - [ ] **IaC & Container**: Docker multi-stage, Terraform (VPC, IAM, Object Storage, cluster)
+    - [ ] **Kubernetes & Serving**: `kind` / `k3s`, Deployment, Service, Ingress, Helm, HPA, Canary rollout
+    - [ ] **MLOps CI/CD**: `pytest`, linting, container scan, regression check su latenza modello
+  </TabItem>
+</Tabs>
