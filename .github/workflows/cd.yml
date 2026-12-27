@@ -54,11 +54,14 @@ jobs:
           set -e
           if [ "$status" -eq 0 ]; then
             NEW_TAG="$(git describe --tags --abbrev=0)"
+            BUMP_SHA="$(git rev-parse HEAD)"
             echo "bumped=true" >> "$GITHUB_OUTPUT"
             echo "tag=$NEW_TAG" >> "$GITHUB_OUTPUT"
-            git push --follow-tags origin HEAD:main
+            echo "sha=$BUMP_SHA" >> "$GITHUB_OUTPUT"
+            git push origin "$NEW_TAG"
           elif [ "$status" -eq 21 ]; then
             echo "bumped=false" >> "$GITHUB_OUTPUT"
+            echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
             echo "No feat/fix commits since last tag; skipping version bump."
           else
             exit "$status"
@@ -88,11 +91,13 @@ jobs:
         id: deployment
         uses: actions/deploy-pages@v4
 
-      - name: Sync main back into dev
+      - name: Sync release commit back into dev
+        env:
+          SYNC_SHA: ${{ steps.bump.outputs.sha }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git fetch origin dev main
+          git fetch origin dev
           git checkout -B dev origin/dev
-          git merge --no-ff origin/main -m "chore(release): sync dev with main [skip ci]"
+          git merge --no-ff "$SYNC_SHA" -m "chore(release): sync dev with main [skip ci]"
           git push origin dev
