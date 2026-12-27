@@ -1,0 +1,49 @@
+---
+title: Zurich SWE & ML Infra Roadmap
+description: 16-week structured preparation plan and technical knowledge base targeting Google SWE III (L4) and Apple Search/ML Infrastructure in Zurich.
+template: splash
+hero:
+  tagline: 16-week execution plan for Data Structures & Algorithms, Distributed Systems (DDIA), Vector Retrieval, MLOps, and System Design.
+  actions:
+    - text: View Weekly Routine
+      link: /roadmap-notes/routine/
+      icon: right-arrow
+    - text: Phase 1 — Foundations
+      link: /roadmap-notes/roadmap/phase-1-foundations/
+      variant: secondary
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+## Target Roles (Zurich)
+
+- **Google — Software Engineer III (L4)**: Core distributed systems, search/ads/cloud backend, strong DSA + clean production coding + large-scale system design.
+- **Apple — Search / ML Infrastructure Engineer**: Low-latency retrieval, embedding & vector indexing, Kubernetes-based MLOps pipelines, and high-throughput data systems.
+
+## High-Level 16-Week Progress Checklist
+
+- [ ] **Phase 1 (Weeks 1–4): Foundations** — Core DSA patterns (NeetCode 150) + DDIA Chapters 1–4
+- [ ] **Phase 2 (Weeks 5–8): Vector & Embedding Retrieval Engine** — HNSW/IVF indexing, gRPC/Rust/C++/Go or Python+C++ service, benchmarking + DDIA Chapters 5–8
+- [ ] **Phase 3 (Weeks 9–12): Cloud-Native MLOps / K8s Platform** — Ray/KServe or Triton on Kubernetes, CI/CD, observability (Prometheus/Grafana) + DDIA Chapters 9–12
+- [ ] **Phase 4 (Weeks 13–16): System Design & Mock Interviews** — 6 classic whiteboard architectures, timed mocks, behavioral stories (STAR)
+
+## Knowledge Base Sections
+
+<CardGrid stagger>
+  <Card title="Weekly Routine" icon="clock">
+    Sustainable schedule across Mon–Thu deep work blocks, Saturday project sprints, and Sunday review.
+    [Open Routine](/roadmap-notes/routine/)
+  </Card>
+  <Card title="DSA & Algorithms" icon="puzzle">
+    Pattern-based LeetCode notes, invariant templates, and time/space complexity breakdowns.
+    [Browse DSA Notes](/roadmap-notes/dsa/readme/)
+  </Card>
+  <Card title="DDIA Summaries" icon="open-book">
+    Chapter-by-chapter takeaways from *Designing Data-Intensive Applications* mapped to interview trade-offs.
+    [Browse DDIA](/roadmap-notes/ddia/readme/)
+  </Card>
+  <Card title="System Design & Projects" icon="setting">
+    Whiteboard case studies with Excalidraw links and RFCs for the two flagship portfolio repositories.
+    [Browse System Design](/roadmap-notes/system-design/readme/)
+  </Card>
+</CardGrid>

@@ -1,0 +1,19 @@
+name: CD
+
+on:
+  push:
+    branches:
+      - dev
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  cd:
+    uses: ./.pipelines/cd.yml
+    permissions:
+      contents: write
+      pages: write
+      id-token: write
